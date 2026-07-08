@@ -16,6 +16,17 @@ button press
     → wrong: encouragement, back to idle
 ```
 
+### Scoreboard
+
+The machine tracks scores across sessions in `scoreboard.json`:
+
+- **Correct / incorrect** counts
+- **Streak** tracking (resets on wrong answers, tracks max)
+- **Milestones** at 5, 10, 25, 50, and 100 correct answers with celebratory TTS
+- **Decade celebrations** every 10 correct answers ("You've got 20 right. Nice work!")
+
+Score persists between restarts — the machine greets you with your current score on startup.
+
 ## Hardware
 
 - NVIDIA Jetson Nano

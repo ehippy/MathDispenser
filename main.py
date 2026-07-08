@@ -2,13 +2,15 @@ import gpio_hw
 import stt
 import tts
 import llm
+import scoreboard
 import config
 
 
 def main():
     gpio_hw.setup()
     stt.init()
-    print(f"MathDispenser ready! Difficulty: {config.LLM_DIFFICULTY}")
+    score = scoreboard.load_score()
+    print(f"MathDispenser ready! Difficulty: {config.LLM_DIFFICULTY}, Score: {score['correct']} correct")
     try:
         while True:
             tts.speak("Press the button when you're ready for your question!")
@@ -23,11 +25,20 @@ def main():
                 tts.speak("I didn't catch that. Try again next time!")
                 continue
             correct = llm.grade_answer(question, transcript)
+            new_score = scoreboard.update_score(score, correct)
+            new_milestones = scoreboard.get_new_milestones(new_score)
+            announce = scoreboard.announce(new_score, new_milestones)
             if correct:
-                tts.speak("That's right! Great job! Here is your treat!")
+                if new_milestones:
+                    tts.speak("That's right! Great job! " + "\n".join(new_milestones))
+                else:
+                    tts.speak("That's right! Great job! Here is your treat!")
                 gpio_hw.dispense()
             else:
-                tts.speak("Not quite — but good try! Give it another shot next time!")
+                if announce:
+                    tts.speak(announce)
+                else:
+                    tts.speak("Not quite — but good try! Give it another shot next time!")
     finally:
         gpio_hw.cleanup()
 
