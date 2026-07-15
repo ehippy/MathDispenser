@@ -169,7 +169,7 @@ class TestMetaFunctions:
 
     def test_get_count_total(self):
         """get_count() should return total number of questions."""
-        assert get_count() == len(ALL_QUESTIONS)
+        assert get_count() == 49
 
     def test_get_count_by_category(self):
         """get_count(category=...) should return category-specific count."""

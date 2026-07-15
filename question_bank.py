@@ -3,7 +3,7 @@ import random
 """Local question bank for MathDispenser.
 
 Provides instant, deterministic questions without requiring LLM network calls.
-Questions are organized by category and difficulty levels.
+49 questions across 4 categories: math (26), science (10), general (8), reasoning (5).
 """
 
 
